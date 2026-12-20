@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#160c24">
+    <meta name="application-name" content="BABYDON 2026">
+    <meta name="description" content="BABYDON 2026 — наша история года.">
+    <meta property="og:site_name" content="BABYDON 2026">
+    <title>BABYDON 2026</title>
+    <link rel="icon" href="assets/favicon.png" type="image/png" sizes="128x128">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="story-sequence.css">
+    <script defer src="content.js"></script>
+    <script defer src="continuation.js"></script>
+    <script defer src="story-controller.js"></script>
+    <script defer src="app.js"></script>
+    <script defer src="story-runtime.js"></script>
+  </head>
+  <body>
+    <div class="wrapped-page">
+      <div id="cover-screen" class="cover-screen">
+      <div class="backdrop" aria-hidden="true">
+        <div id="mosaic" class="mosaic"></div>
+        <div class="backdrop__tint"></div>
+        <div class="backdrop__grain"></div>
+      </div>
+
+      <header class="page-header">
+        <div class="brand" role="img" aria-label="BABYDON 2026">
+          <img class="brand__mark" src="assets/mark.svg" alt="" width="40" height="40">
+        </div>
+        <div class="edition" aria-label="Выпуск 01">
+          <span class="edition__dot" aria-hidden="true"></span>
+          <span aria-hidden="true">VOL. 01</span>
+        </div>
+      </header>
+
+      <main class="hero" aria-label="Начало истории">
+        <div class="hero__stage">
+          <svg class="hero__art" viewBox="0 0 660 370" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="orbit-color" x1="72" y1="280" x2="588" y2="85" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#ff79ce"/>
+                <stop offset="0.52" stop-color="#c6a5ff"/>
+                <stop offset="1" stop-color="#a98aff"/>
+              </linearGradient>
+            </defs>
+            <g transform="rotate(-13 330 185)" stroke="url(#orbit-color)">
+              <ellipse cx="330" cy="185" rx="292" ry="116" stroke-width="3"/>
+              <ellipse cx="330" cy="185" rx="277" ry="101" stroke-width="1.5" opacity="0.8"/>
+            </g>
+            <path d="M548 35c2.8 15.9 6.8 20 22 23-15.2 3.2-19.2 7.3-22 23-3-15.7-7.1-19.8-22-23 14.9-3 19-7.1 22-23Z" fill="#d3ff50"/>
+            <path d="M107 283c1.9 10.1 4.7 13 14.5 15-9.8 2-12.6 4.9-14.5 15-2-10.1-4.8-13-14.5-15 9.7-2 12.5-4.9 14.5-15Z" fill="#ff87d6"/>
+            <circle cx="577" cy="89" r="3" fill="#fbb1e3"/>
+          </svg>
+
+          <button id="start-button" class="start-button" type="button" aria-describedby="start-hint">
+            <span class="start-button__label">BABYDJON 2026</span>
+            <span class="start-button__arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M5 12h13m-5.5-5.5L18 12l-5.5 5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </button>
+          <p id="start-hint" class="hero__hint" role="status" aria-live="polite">Нажми, чтобы начать</p>
+        </div>
+        <noscript><p class="noscript-note">Для запуска истории включи JavaScript.</p></noscript>
+      </main>
+
+      <footer class="page-footer">
+        <span class="page-footer__caption">Год в моментах</span>
+        <div class="page-footer__signature" aria-hidden="true">
+          <span class="equalizer"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span>2026</span>
+        </div>
+      </footer>
+      </div>
+
+      <div id="story-view" class="story-view" inert aria-hidden="true">
+        <div class="story-chrome">
+          <div id="story-progress" class="story-progress" aria-hidden="true"></div>
+          <div class="story-chrome__row">
+            <button id="back-to-cover" class="chrome-button" type="button" aria-label="Вернуться к обложке" title="К обложке">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <span id="story-count" class="story-count" aria-hidden="true">01 / 04</span>
+            <button id="music-toggle" class="chrome-button" type="button" aria-label="Выключить музыку" aria-pressed="false" title="Музыка" hidden>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18V5l11-2v13M9 8l11-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="6" cy="18" rx="3" ry="2.5" fill="currentColor"/><ellipse cx="17" cy="16" rx="3" ry="2.5" fill="currentColor"/></svg>
+            </button>
+          </div>
+        </div>
+        <main id="story-scroller" class="story-scroller" tabindex="-1" aria-label="История 2026"></main>
+        <button id="previous-scene" class="chrome-button previous-scene" type="button" aria-label="Предыдущая сцена" hidden>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button id="scroll-cue" class="scroll-cue" type="button" aria-label="Следующая сцена">
+          <span>Прокрути вниз</span>
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 4v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p id="story-announcement" class="sr-only" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </body>
+</html>
